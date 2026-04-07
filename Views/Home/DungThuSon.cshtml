@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Dùng thử màu son";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // tuỳ chỉnh
+}
+<h2 class="text-center my-3">Dùng thử màu son</h2>
+
+<div class="text-center">
+    <video id="video" width="400" autoplay></video><br />
+    <canvas id="canvas" width="400" height="300" style="display:none;"></canvas><br />
+
+    <label>Chọn màu son: </label>
+    <input type="color" id="lipColor" value="#e91e63" class="form-control w-25 mx-auto" />
+
+    <button class="btn btn-danger mt-3" onclick="applyLipstick()">Áp dụng màu</button>
+    <button class="btn btn-primary mt-3" onclick="captureImage()">Chụp & Lưu</button>
+</div>
+
+<script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const context = canvas.getContext('2d');
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => video.srcObject = stream)
+        .catch(err => alert("Không mở được webcam"));
+
+    function applyLipstick() {
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const lipColor = document.getElementById('lipColor').value;
+        context.fillStyle = lipColor;
+        context.globalAlpha = 0.4;
+        context.beginPath();
+        context.ellipse(200, 220, 60, 20, 0, 0, Math.PI * 2); // Vẽ môi giả định
+        context.fill();
+        context.globalAlpha = 1;
+        canvas.style.display = "block";
+    }
+
+    function captureImage() {
+        applyLipstick();
+        const dataUrl = canvas.toDataURL('image/png');
+
+        fetch('/Home/SaveImage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageBase64: dataUrl })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert("Đã lưu ảnh: " + data.fileName);
+            } else {
+                alert("Lỗi: " + data.message);
+            }
+        });
+    }
+</script>

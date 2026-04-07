@@ -1,0 +1,32 @@
+﻿body {
+    background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.form-container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.card {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(to right, #007bff, #00c6ff);
+}
+
+.form-control, .form-select {
+    transition: all 0.3s ease;
+}
+
+    .form-control:focus, .form-select:focus {
+        box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+        border-color: #007bff;
+    }

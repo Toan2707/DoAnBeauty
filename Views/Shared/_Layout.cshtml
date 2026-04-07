@@ -1,0 +1,159 @@
+﻿@{
+    Layout = null;
+    string nameUser = Context.Session.GetString("NameUser");
+ }
+<style>
+    a {
+        text-decoration: none;
+    }
+    .nav-item {
+        position: relative;
+        display: inline-block;
+        margin-right: 20px;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        padding: 10px;
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 180px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+        z-index: 1000;
+        border-radius: 6px;
+        padding: 10px 0;
+    }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 8px 16px;
+            color: black;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+            .dropdown-menu a:hover {
+                background-color: #f2f2f2;
+            }
+
+    .nav-item:hover .dropdown-menu {
+        display: block;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="~/scripts/script.js"></script>
+    <link rel="stylesheet" href="~/css/LayoutStyle.css" />
+    <link rel="stylesheet" href="~/Content/bootstrap-grid.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Qwitcher+Grypen:wght@400;700&display=swap" rel="stylesheet">
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <header>
+        <a href="/Home/Index1" class="logo"><img src="~/lib/image/icon.jpg" width="100" height="100" /><span></span></a>
+        <nav class="navbar">
+            <a href="/Home/Index" style="text-decoration: none;">Trang chủ</a>
+            <a href="/Home/Product">Sản phẩm</a>
+            <a href="/Home/UuDai">Ưu đãi</a>
+            <a href="/Home/DMvaTH">Danh mục & Thương hiệu</a>
+            <a href="/Home/Index/#about">Về chúng tôi</a>
+            <a href="/BaiViet/Index" style="text-decoration: none;">Bài viết</a>
+        </nav>
+        <div class="icon d-flex align-items-center gap-2">
+
+
+        </div>
+        <div class="icon-gr">
+
+
+            @if (Context.Session.GetInt32("MaKh") == null)
+            {
+                <a href="/Login/DangNhap" class="button-custom text-white px-3 py-2"
+                   style="background-color: #de5f94; border-radius: 999px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-decoration: none;">
+                    Đăng nhập
+                </a>
+            }
+            else
+            {
+                <div style="text-align:center; margin-bottom:5px">
+                    <span>Xin chào, </span>
+                    <span style="font-weight: bold; color: #de5f94;">
+                        @Context.Session.GetString("NameUser")!
+                    </span>
+                </div>
+                <div>
+                    @if (!string.IsNullOrEmpty(nameUser))
+                    {
+                        <a href="/TaiKhoan/ThongTin" title="Thông tin tài khoản"
+                           style="display: inline-block; width: 45px; height: 50px;">
+                            <img src="~/lib/image/user-circle.png" alt="Tài khoản"
+                                 style="width: 60%; height: 60%; object-fit: contain; margin-top: 20%;">
+                        </a>
+                    }
+                    <a href="/GioHang/GioHang" title="Giỏ hàng"
+                       style="display: inline-block; width: 45px; height: 50px;">
+                        <img src="~/lib/image/groceries.png" alt="Giỏ hàng"
+                             style="width: 60%; height: 60%; object-fit: contain; margin-top: 20%;">
+                    </a>
+                    <a href="/Login/LogOutUser" class="button-custom text-white px-3 py-2"
+                       style="background-color: #de5f94; border-radius: 999px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-decoration: none;">
+                        Đăng xuất
+                    </a>
+                </div>
+
+
+
+            }
+
+        </div>
+    </header>
+    @RenderBody()
+    <section class="footer" style="margin-top:150px;">
+        <br />
+        <div class="box-container">
+            <div class="box">
+                <h3>Đến nhanh</h3>
+                <a href="/Home/Index" style="text-decoration: none;">Trang chủ</a>
+                <a href="/Home/Product">Sản phẩm</a>
+                <a href="/Home/UuDai">Ưu đãi</a>
+                <a href="/Home/DMvaTH">Danh mục & Thương hiệu</a>
+                <a href="/Home/Index/#about">Về chúng tôi</a>
+                <a href="/BaiViet/Index" style="text-decoration: none;">Bài viết</a>
+            </div>
+
+            <div class="box">
+                <h3>Khu vực</h3>
+                <a href="#">TP. Hồ Chí Minh</a>
+                <a href="#">Hà Nội</a>
+                <a href="#">Đà Lạt</a>
+                <a href="#">Thừa Thiên Huế</a>
+            </div>
+            <div class="box">
+                <h3>Liên lạc</h3>
+                <a href="#">+84-329-343-390</a>
+                <a href="#">xuviet@gmail.com</a>
+                <a href="#">828 Đ. Sư Vạn Hạnh, Phường 12, Quận 10, Thành phố Hồ Chí Minh.</a>
+                @* <img src="~/images/thanhtoan.png" alt="" width="400" height="50"> *@
+            </div>
+        </div>
+        <br /><br />
+        <div class="credit"><span>Chella </span>- Nâng tầm vẻ đẹp, khẳng định khí chất</div>
+    </section>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>
